@@ -1,0 +1,40 @@
+# wiretracer evidence v1 (ptrace wire+emit capture)
+# target: /workspace/.task-inputs/lab-04.elf
+# argv: /workspace/.task-inputs/lab-04.elf edge
+# bp_addr: 0x401610 bp_pristine_byte: 0x66
+# tracer_pid: 976
+EV 0 0.000418 977 TRACER_START target=/workspace/.task-inputs/lab-04.elf
+EV 1 0.001997 977 BP op=install addr=0x401610 orig=0x66
+EV 2 0.002679 977 READ_IN fd=3 buf=0x7fff24b849e8 len=832
+EV 3 0.002807 977 READ_OUT fd=3 ret=832
+EV 4 0.004345 977 PIPE nr=293 rfd=3 wfd=4 ret=0
+EV 5 0.004592 977 PIPE nr=293 rfd=5 wfd=6 ret=0
+EV 6 0.004867 977 FORK child=978
+EV 7 0.005003 978 BP op=inherited addr=0x401610 orig=0x66
+EV 8 0.005243 977 EMIT station=1 phase=0 id=1 epoch=0 action=1 sample=794
+EV 9 0.005418 977 WRITE fd=4 len=4 word=794 hex=1a030000
+EV 10 0.005554 978 READ_IN fd=3 buf=0x7fff24b8565c len=4
+EV 11 0.005700 977 READ_IN fd=5 buf=0x7fff24b85654 len=4
+EV 12 0.005878 978 READ_OUT fd=3 ret=4 word=794 hex=1a030000
+EV 13 0.006051 978 EMIT station=2 phase=0 id=1 epoch=0 action=1 sample=995
+EV 14 0.006217 978 EMIT station=2 phase=1 id=1 epoch=0 action=2 sample=794
+EV 15 0.006386 978 WRITE fd=6 len=4 word=995 hex=e3030000
+EV 16 0.006510 977 READ_OUT fd=5 ret=4 word=995 hex=e3030000
+EV 17 0.006672 977 EMIT station=1 phase=1 id=1 epoch=0 action=2 sample=995
+EV 18 0.006812 978 EMIT station=2 phase=2 id=2 epoch=0 action=1 sample=995
+EV 19 0.006957 977 EMIT station=1 phase=2 id=2 epoch=0 action=1 sample=794
+EV 20 0.007068 978 EMIT station=2 phase=3 id=0 epoch=1 action=4 sample=0
+EV 21 0.007236 977 EMIT station=1 phase=3 id=0 epoch=1 action=4 sample=0
+EV 22 0.007372 978 EMIT station=2 phase=5 id=0 epoch=1 action=9 sample=0
+EV 23 0.007536 977 EMIT station=1 phase=5 id=0 epoch=1 action=9 sample=0
+EV 24 0.007688 978 READ_IN fd=3 buf=0x7fff24b8565c len=4
+EV 25 0.007854 977 WRITE fd=4 len=4 word=0 hex=00000000
+EV 26 0.008015 978 READ_OUT fd=3 ret=4 word=0 hex=00000000
+EV 27 0.008111 977 WAIT_IN waited=978 options=0
+EV 28 0.008213 978 EXIT_GROUP code=0
+EV 29 0.008582 978 PROC_EXIT code=0
+EV 30 0.008751 977 WAIT_OUT waited=978 status=0x00000000
+EV 31 0.009383 977 WRITE fd=1 len=12 hex=747269616c20656e6465640a
+EV 32 0.009715 977 EXIT_GROUP code=0
+EV 33 0.010299 977 PROC_EXIT code=0
+EV 34 0.010406 0 TRACER_DONE events=34 root_pid=977

@@ -1,0 +1,36 @@
+# wiretracer evidence v1 (ptrace wire+emit capture)
+# target: /workspace/.task-inputs/lab-04.elf
+# argv: /workspace/.task-inputs/lab-04.elf
+# bp_addr: 0x401610 bp_pristine_byte: 0x66
+# tracer_pid: 968
+EV 0 0.000339 969 TRACER_START target=/workspace/.task-inputs/lab-04.elf
+EV 1 0.001692 969 BP op=install addr=0x401610 orig=0x66
+EV 2 0.002354 969 READ_IN fd=3 buf=0x7ffeee5aa108 len=832
+EV 3 0.002509 969 READ_OUT fd=3 ret=832
+EV 4 0.004006 969 PIPE nr=293 rfd=3 wfd=4 ret=0
+EV 5 0.004211 969 PIPE nr=293 rfd=5 wfd=6 ret=0
+EV 6 0.004651 969 FORK child=970
+EV 7 0.004795 970 BP op=inherited addr=0x401610 orig=0x66
+EV 8 0.005084 969 EMIT station=1 phase=0 id=1 epoch=0 action=1 sample=688
+EV 9 0.005257 969 WRITE fd=4 len=4 word=688 hex=b0020000
+EV 10 0.005364 970 READ_IN fd=3 buf=0x7ffeee5aad7c len=4
+EV 11 0.005477 970 READ_OUT fd=3 ret=4 word=688 hex=b0020000
+EV 12 0.005591 969 READ_IN fd=5 buf=0x7ffeee5aad74 len=4
+EV 13 0.005677 970 EMIT station=2 phase=0 id=1 epoch=0 action=1 sample=163
+EV 14 0.005810 970 EMIT station=2 phase=1 id=1 epoch=0 action=2 sample=688
+EV 15 0.005945 970 WRITE fd=6 len=4 word=163 hex=a3000000
+EV 16 0.006053 969 READ_OUT fd=5 ret=4 word=163 hex=a3000000
+EV 17 0.006142 969 EMIT station=1 phase=1 id=1 epoch=0 action=2 sample=163
+EV 18 0.006222 970 EMIT station=2 phase=5 id=0 epoch=0 action=9 sample=0
+EV 19 0.006324 969 EMIT station=1 phase=5 id=0 epoch=0 action=9 sample=0
+EV 20 0.006407 970 READ_IN fd=3 buf=0x7ffeee5aad7c len=4
+EV 21 0.006516 969 WRITE fd=4 len=4 word=0 hex=00000000
+EV 22 0.006633 970 READ_OUT fd=3 ret=4 word=0 hex=00000000
+EV 23 0.006711 969 WAIT_IN waited=970 options=0
+EV 24 0.006790 970 EXIT_GROUP code=0
+EV 25 0.006967 970 PROC_EXIT code=0
+EV 26 0.007070 969 WAIT_OUT waited=970 status=0x00000000
+EV 27 0.007629 969 WRITE fd=1 len=12 hex=747269616c20656e6465640a
+EV 28 0.007923 969 EXIT_GROUP code=0
+EV 29 0.008355 969 PROC_EXIT code=0
+EV 30 0.008480 0 TRACER_DONE events=30 root_pid=969

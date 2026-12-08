@@ -1,0 +1,12 @@
+HOOK_START pid=1038 ppid=933 preload=wirehook
+HOOK_FORK parent_pid=1038 child_pid=1039
+HOOK_FORK child_pid=1039 parent_pid=1038
+HOOK_START pid=1039 ppid=1038 preload=wirehook
+HOOK_FORK parent_pid=1039 child_pid=1040
+HOOK_FORK child_pid=1040 parent_pid=1039
+HOOK_WIRE WRITE pid=1039 fd=5 ret=4 word=781
+HOOK_WIRE READ pid=1040 fd=4 ret=4 word=781
+HOOK_WIRE READ pid=1039 fd=6 ret=4 word=114
+HOOK_WIRE WRITE pid=1040 fd=7 ret=4 word=114
+HOOK_WIRE WRITE pid=1039 fd=5 ret=4 word=0
+HOOK_WIRE READ pid=1040 fd=4 ret=4 word=0

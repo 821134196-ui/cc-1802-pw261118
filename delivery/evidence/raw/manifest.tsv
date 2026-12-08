@@ -1,0 +1,13 @@
+run_id	mode	kind	repeat	trace	terminal	hook	bytes_trace	elf_sha256	started_utc
+normal-r1	normal	primary	1	evidence/raw/normal-r1.trace	evidence/raw/normal-r1.terminal		1952	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+normal-r2	normal	primary	2	evidence/raw/normal-r2.trace	evidence/raw/normal-r2.terminal		1952	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+normal-r3	normal	primary	3	evidence/raw/normal-r3.trace	evidence/raw/normal-r3.terminal		1952	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+edge-r1	edge	primary	1	evidence/raw/edge-r1.trace	evidence/raw/edge-r1.terminal		2253	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+edge-r2	edge	primary	2	evidence/raw/edge-r2.trace	evidence/raw/edge-r2.terminal		2253	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+edge-r3	edge	primary	3	evidence/raw/edge-r3.trace	evidence/raw/edge-r3.terminal		2253	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+early-r1	early	primary	1	evidence/raw/early-r1.trace	evidence/raw/early-r1.terminal		2046	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+early-r2	early	primary	2	evidence/raw/early-r2.trace	evidence/raw/early-r2.terminal		2069	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+early-r3	early	primary	3	evidence/raw/early-r3.trace	evidence/raw/early-r3.terminal		2069	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+cross-normal	normal	cross	1	evidence/raw/cross-normal.trace	evidence/raw/cross-normal.terminal	evidence/raw/cross-normal.hook.txt	2764	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+cross-edge	edge	cross	1	evidence/raw/cross-edge.trace	evidence/raw/cross-edge.terminal	evidence/raw/cross-edge.hook.txt	3069	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z
+cross-early	early	cross	1	evidence/raw/cross-early.trace	evidence/raw/cross-early.terminal	evidence/raw/cross-early.hook.txt	2846	b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09	2026-12-08T19:57:27Z

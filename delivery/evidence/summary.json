@@ -1,0 +1,1670 @@
+{
+  "generated_utc": "2026-12-08T20:01:56Z",
+  "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+  "evidence_file_limit_bytes": 49152,
+  "note": "Full per-event evidence is in evidence/raw/*.trace; full check details (with values) are in evidence/checks.txt.",
+  "runs": {
+    "early-r1": {
+      "run_id": "early-r1",
+      "mode": "early",
+      "trace": "evidence/raw/early-r1.trace",
+      "trace_bytes": 2046,
+      "root_pid_station1": 999,
+      "child_pid_station2": 1000,
+      "samples": {
+        "A_station1": 663,
+        "B_station2": 810
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 663,
+          "root_write_W": 663,
+          "child_read_W": 663,
+          "emit_st2_CONFIRM": 663
+        },
+        "B_2to1": {
+          "emit_st2_READ": 810,
+          "child_write_A": 810,
+          "root_read_A": 810,
+          "emit_st1_CONFIRM": 810
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [
+        1
+      ],
+      "route_ledger": {
+        "1": {
+          "pid": 999,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 663,
+          "pre_reset_sample": 663,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 20,
+              "t": 0.00664,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        },
+        "2": {
+          "pid": 1000,
+          "status": "MISSING_COMPLETION",
+          "primary_sample": 810,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 0,
+          "end_epochs": []
+        }
+      },
+      "missing_routes": [
+        "2"
+      ],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 7,
+        "parent_wait_status": 1792
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "early-r2": {
+      "run_id": "early-r2",
+      "mode": "early",
+      "trace": "evidence/raw/early-r2.trace",
+      "trace_bytes": 2069,
+      "root_pid_station1": 1006,
+      "child_pid_station2": 1007,
+      "samples": {
+        "A_station1": 136,
+        "B_station2": 556
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 136,
+          "root_write_W": 136,
+          "child_read_W": 136,
+          "emit_st2_CONFIRM": 136
+        },
+        "B_2to1": {
+          "emit_st2_READ": 556,
+          "child_write_A": 556,
+          "root_read_A": 556,
+          "emit_st1_CONFIRM": 556
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [
+        1
+      ],
+      "route_ledger": {
+        "1": {
+          "pid": 1006,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 136,
+          "pre_reset_sample": 136,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 20,
+              "t": 0.007436,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        },
+        "2": {
+          "pid": 1007,
+          "status": "MISSING_COMPLETION",
+          "primary_sample": 556,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 0,
+          "end_epochs": []
+        }
+      },
+      "missing_routes": [
+        "2"
+      ],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 7,
+        "parent_wait_status": 1792
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "early-r3": {
+      "run_id": "early-r3",
+      "mode": "early",
+      "trace": "evidence/raw/early-r3.trace",
+      "trace_bytes": 2069,
+      "root_pid_station1": 1013,
+      "child_pid_station2": 1014,
+      "samples": {
+        "A_station1": 711,
+        "B_station2": 549
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 711,
+          "root_write_W": 711,
+          "child_read_W": 711,
+          "emit_st2_CONFIRM": 711
+        },
+        "B_2to1": {
+          "emit_st2_READ": 549,
+          "child_write_A": 549,
+          "root_read_A": 549,
+          "emit_st1_CONFIRM": 549
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [
+        1
+      ],
+      "route_ledger": {
+        "1": {
+          "pid": 1013,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 711,
+          "pre_reset_sample": 711,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 20,
+              "t": 0.00731,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        },
+        "2": {
+          "pid": 1014,
+          "status": "MISSING_COMPLETION",
+          "primary_sample": 549,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 0,
+          "end_epochs": []
+        }
+      },
+      "missing_routes": [
+        "2"
+      ],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 7,
+        "parent_wait_status": 1792
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "edge-r1": {
+      "run_id": "edge-r1",
+      "mode": "edge",
+      "trace": "evidence/raw/edge-r1.trace",
+      "trace_bytes": 2253,
+      "root_pid_station1": 977,
+      "child_pid_station2": 978,
+      "samples": {
+        "A_station1": 794,
+        "B_station2": 995
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 794,
+          "root_write_W": 794,
+          "child_read_W": 794,
+          "emit_st2_CONFIRM": 794
+        },
+        "B_2to1": {
+          "emit_st2_READ": 995,
+          "child_write_A": 995,
+          "root_read_A": 995,
+          "emit_st1_CONFIRM": 995
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [
+        2,
+        1
+      ],
+      "route_ledger": {
+        "1": {
+          "pid": 977,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 794,
+          "pre_reset_sample": 794,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 21,
+              "t": 0.007236,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        },
+        "2": {
+          "pid": 978,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 995,
+          "pre_reset_sample": 995,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 20,
+              "t": 0.007068,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        }
+      },
+      "missing_routes": [],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 0,
+        "parent_wait_status": 0
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "edge-r2": {
+      "run_id": "edge-r2",
+      "mode": "edge",
+      "trace": "evidence/raw/edge-r2.trace",
+      "trace_bytes": 2253,
+      "root_pid_station1": 984,
+      "child_pid_station2": 985,
+      "samples": {
+        "A_station1": 976,
+        "B_station2": 366
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 976,
+          "root_write_W": 976,
+          "child_read_W": 976,
+          "emit_st2_CONFIRM": 976
+        },
+        "B_2to1": {
+          "emit_st2_READ": 366,
+          "child_write_A": 366,
+          "root_read_A": 366,
+          "emit_st1_CONFIRM": 366
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [
+        2,
+        1
+      ],
+      "route_ledger": {
+        "1": {
+          "pid": 984,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 976,
+          "pre_reset_sample": 976,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 21,
+              "t": 0.006169,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        },
+        "2": {
+          "pid": 985,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 366,
+          "pre_reset_sample": 366,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 20,
+              "t": 0.006058,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        }
+      },
+      "missing_routes": [],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 0,
+        "parent_wait_status": 0
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "edge-r3": {
+      "run_id": "edge-r3",
+      "mode": "edge",
+      "trace": "evidence/raw/edge-r3.trace",
+      "trace_bytes": 2253,
+      "root_pid_station1": 991,
+      "child_pid_station2": 992,
+      "samples": {
+        "A_station1": 226,
+        "B_station2": 384
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 226,
+          "root_write_W": 226,
+          "child_read_W": 226,
+          "emit_st2_CONFIRM": 226
+        },
+        "B_2to1": {
+          "emit_st2_READ": 384,
+          "child_write_A": 384,
+          "root_read_A": 384,
+          "emit_st1_CONFIRM": 384
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [
+        2,
+        1
+      ],
+      "route_ledger": {
+        "1": {
+          "pid": 991,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 226,
+          "pre_reset_sample": 226,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 21,
+              "t": 0.009144,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        },
+        "2": {
+          "pid": 992,
+          "status": "RESET_COMPLETE",
+          "primary_sample": 384,
+          "pre_reset_sample": 384,
+          "reset_count": 1,
+          "resets": [
+            {
+              "seq": 20,
+              "t": 0.008955,
+              "epoch": 1
+            }
+          ],
+          "end_count": 1,
+          "end_epochs": [
+            1
+          ]
+        }
+      },
+      "missing_routes": [],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 0,
+        "parent_wait_status": 0
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "normal-r1": {
+      "run_id": "normal-r1",
+      "mode": "normal",
+      "trace": "evidence/raw/normal-r1.trace",
+      "trace_bytes": 1952,
+      "root_pid_station1": 955,
+      "child_pid_station2": 956,
+      "samples": {
+        "A_station1": 847,
+        "B_station2": 768
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 847,
+          "root_write_W": 847,
+          "child_read_W": 847,
+          "emit_st2_CONFIRM": 847
+        },
+        "B_2to1": {
+          "emit_st2_READ": 768,
+          "child_write_A": 768,
+          "root_read_A": 768,
+          "emit_st1_CONFIRM": 768
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [],
+      "route_ledger": {
+        "1": {
+          "pid": 955,
+          "status": "END_ONLY_NO_RESET",
+          "primary_sample": 847,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 1,
+          "end_epochs": [
+            0
+          ]
+        },
+        "2": {
+          "pid": 956,
+          "status": "END_ONLY_NO_RESET",
+          "primary_sample": 768,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 1,
+          "end_epochs": [
+            0
+          ]
+        }
+      },
+      "missing_routes": [],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 0,
+        "parent_wait_status": 0
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "normal-r2": {
+      "run_id": "normal-r2",
+      "mode": "normal",
+      "trace": "evidence/raw/normal-r2.trace",
+      "trace_bytes": 1952,
+      "root_pid_station1": 962,
+      "child_pid_station2": 963,
+      "samples": {
+        "A_station1": 990,
+        "B_station2": 460
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 990,
+          "root_write_W": 990,
+          "child_read_W": 990,
+          "emit_st2_CONFIRM": 990
+        },
+        "B_2to1": {
+          "emit_st2_READ": 460,
+          "child_write_A": 460,
+          "root_read_A": 460,
+          "emit_st1_CONFIRM": 460
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [],
+      "route_ledger": {
+        "1": {
+          "pid": 962,
+          "status": "END_ONLY_NO_RESET",
+          "primary_sample": 990,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 1,
+          "end_epochs": [
+            0
+          ]
+        },
+        "2": {
+          "pid": 963,
+          "status": "END_ONLY_NO_RESET",
+          "primary_sample": 460,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 1,
+          "end_epochs": [
+            0
+          ]
+        }
+      },
+      "missing_routes": [],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 0,
+        "parent_wait_status": 0
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    },
+    "normal-r3": {
+      "run_id": "normal-r3",
+      "mode": "normal",
+      "trace": "evidence/raw/normal-r3.trace",
+      "trace_bytes": 1952,
+      "root_pid_station1": 969,
+      "child_pid_station2": 970,
+      "samples": {
+        "A_station1": 688,
+        "B_station2": 163
+      },
+      "reconciliation_chains": {
+        "A_1to2": {
+          "emit_st1_READ": 688,
+          "root_write_W": 688,
+          "child_read_W": 688,
+          "emit_st2_CONFIRM": 688
+        },
+        "B_2to1": {
+          "emit_st2_READ": 163,
+          "child_write_A": 163,
+          "root_read_A": 163,
+          "emit_st1_CONFIRM": 163
+        },
+        "zero_handshake": {
+          "root_final_write": 0,
+          "child_final_read": 0
+        }
+      },
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 4,
+          "child_read_fd": 3,
+          "pipe_call_seq": 4
+        },
+        "A_2to1": {
+          "child_write_fd": 6,
+          "root_read_fd": 5,
+          "pipe_call_seq": 5
+        }
+      },
+      "reset_order_by_station": [],
+      "route_ledger": {
+        "1": {
+          "pid": 969,
+          "status": "END_ONLY_NO_RESET",
+          "primary_sample": 688,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 1,
+          "end_epochs": [
+            0
+          ]
+        },
+        "2": {
+          "pid": 970,
+          "status": "END_ONLY_NO_RESET",
+          "primary_sample": 163,
+          "pre_reset_sample": null,
+          "reset_count": 0,
+          "resets": [],
+          "end_count": 1,
+          "end_epochs": [
+            0
+          ]
+        }
+      },
+      "missing_routes": [],
+      "process_exit": {
+        "root_code": 0,
+        "child_code": 0,
+        "parent_wait_status": 0
+      },
+      "checks": [
+        {
+          "id": "C1-A",
+          "ok": true
+        },
+        {
+          "id": "C2-B",
+          "ok": true
+        },
+        {
+          "id": "C3-pre",
+          "ok": true
+        },
+        {
+          "id": "C4-zero",
+          "ok": true
+        },
+        {
+          "id": "C5-role",
+          "ok": true
+        },
+        {
+          "id": "C6-tree",
+          "ok": true
+        },
+        {
+          "id": "Cfd",
+          "ok": true
+        },
+        {
+          "id": "C7-exit",
+          "ok": true
+        }
+      ],
+      "all_checks_pass": true
+    }
+  },
+  "cross_instrument": {
+    "cross-early": {
+      "hook_log": "evidence/raw/cross-early.hook.txt",
+      "root_pid_station1": 1039,
+      "child_pid_station2": 1040,
+      "A": 781,
+      "B": 114,
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 5,
+          "child_read_fd": 4,
+          "pipe_call_seq": 7
+        },
+        "A_2to1": {
+          "child_write_fd": 7,
+          "root_read_fd": 6,
+          "pipe_call_seq": 8
+        }
+      },
+      "trace_wire_count": 6,
+      "hook_wire_count": 6,
+      "wire_multiset_match": true,
+      "wire_tuples_trace": [
+        [
+          1039,
+          "R",
+          114
+        ],
+        [
+          1039,
+          "W",
+          0
+        ],
+        [
+          1039,
+          "W",
+          781
+        ],
+        [
+          1040,
+          "R",
+          0
+        ],
+        [
+          1040,
+          "R",
+          781
+        ],
+        [
+          1040,
+          "W",
+          114
+        ]
+      ],
+      "wire_tuples_hook": [
+        [
+          1039,
+          "R",
+          114
+        ],
+        [
+          1039,
+          "W",
+          0
+        ],
+        [
+          1039,
+          "W",
+          781
+        ],
+        [
+          1040,
+          "R",
+          0
+        ],
+        [
+          1040,
+          "R",
+          781
+        ],
+        [
+          1040,
+          "W",
+          114
+        ]
+      ],
+      "fork_match": true,
+      "hook_fork_pairs": [
+        [
+          1038,
+          1039
+        ],
+        [
+          1038,
+          1039
+        ],
+        [
+          1039,
+          1040
+        ],
+        [
+          1039,
+          1040
+        ]
+      ],
+      "ptrace_chain_checks_pass": true,
+      "ptrace_failed_checks": [],
+      "ok": true
+    },
+    "cross-edge": {
+      "hook_log": "evidence/raw/cross-edge.hook.txt",
+      "root_pid_station1": 1030,
+      "child_pid_station2": 1031,
+      "A": 712,
+      "B": 561,
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 5,
+          "child_read_fd": 4,
+          "pipe_call_seq": 7
+        },
+        "A_2to1": {
+          "child_write_fd": 7,
+          "root_read_fd": 6,
+          "pipe_call_seq": 8
+        }
+      },
+      "trace_wire_count": 6,
+      "hook_wire_count": 6,
+      "wire_multiset_match": true,
+      "wire_tuples_trace": [
+        [
+          1030,
+          "R",
+          561
+        ],
+        [
+          1030,
+          "W",
+          0
+        ],
+        [
+          1030,
+          "W",
+          712
+        ],
+        [
+          1031,
+          "R",
+          0
+        ],
+        [
+          1031,
+          "R",
+          712
+        ],
+        [
+          1031,
+          "W",
+          561
+        ]
+      ],
+      "wire_tuples_hook": [
+        [
+          1030,
+          "R",
+          561
+        ],
+        [
+          1030,
+          "W",
+          0
+        ],
+        [
+          1030,
+          "W",
+          712
+        ],
+        [
+          1031,
+          "R",
+          0
+        ],
+        [
+          1031,
+          "R",
+          712
+        ],
+        [
+          1031,
+          "W",
+          561
+        ]
+      ],
+      "fork_match": true,
+      "hook_fork_pairs": [
+        [
+          1029,
+          1030
+        ],
+        [
+          1029,
+          1030
+        ],
+        [
+          1030,
+          1031
+        ],
+        [
+          1030,
+          1031
+        ]
+      ],
+      "ptrace_chain_checks_pass": true,
+      "ptrace_failed_checks": [],
+      "ok": true
+    },
+    "cross-normal": {
+      "hook_log": "evidence/raw/cross-normal.hook.txt",
+      "root_pid_station1": 1021,
+      "child_pid_station2": 1022,
+      "A": 449,
+      "B": 253,
+      "channels": {
+        "W_1to2": {
+          "root_write_fd": 5,
+          "child_read_fd": 4,
+          "pipe_call_seq": 7
+        },
+        "A_2to1": {
+          "child_write_fd": 7,
+          "root_read_fd": 6,
+          "pipe_call_seq": 8
+        }
+      },
+      "trace_wire_count": 6,
+      "hook_wire_count": 6,
+      "wire_multiset_match": true,
+      "wire_tuples_trace": [
+        [
+          1021,
+          "R",
+          253
+        ],
+        [
+          1021,
+          "W",
+          0
+        ],
+        [
+          1021,
+          "W",
+          449
+        ],
+        [
+          1022,
+          "R",
+          0
+        ],
+        [
+          1022,
+          "R",
+          449
+        ],
+        [
+          1022,
+          "W",
+          253
+        ]
+      ],
+      "wire_tuples_hook": [
+        [
+          1021,
+          "R",
+          253
+        ],
+        [
+          1021,
+          "W",
+          0
+        ],
+        [
+          1021,
+          "W",
+          449
+        ],
+        [
+          1022,
+          "R",
+          0
+        ],
+        [
+          1022,
+          "R",
+          449
+        ],
+        [
+          1022,
+          "W",
+          253
+        ]
+      ],
+      "fork_match": true,
+      "hook_fork_pairs": [
+        [
+          1020,
+          1021
+        ],
+        [
+          1020,
+          1021
+        ],
+        [
+          1021,
+          1022
+        ],
+        [
+          1021,
+          1022
+        ]
+      ],
+      "ptrace_chain_checks_pass": true,
+      "ptrace_failed_checks": [],
+      "ok": true
+    }
+  },
+  "manifest": [
+    {
+      "run_id": "normal-r1",
+      "mode": "normal",
+      "kind": "primary",
+      "repeat": "1",
+      "trace": "evidence/raw/normal-r1.trace",
+      "terminal": "evidence/raw/normal-r1.terminal",
+      "hook": "",
+      "bytes_trace": "1952",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "normal-r2",
+      "mode": "normal",
+      "kind": "primary",
+      "repeat": "2",
+      "trace": "evidence/raw/normal-r2.trace",
+      "terminal": "evidence/raw/normal-r2.terminal",
+      "hook": "",
+      "bytes_trace": "1952",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "normal-r3",
+      "mode": "normal",
+      "kind": "primary",
+      "repeat": "3",
+      "trace": "evidence/raw/normal-r3.trace",
+      "terminal": "evidence/raw/normal-r3.terminal",
+      "hook": "",
+      "bytes_trace": "1952",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "edge-r1",
+      "mode": "edge",
+      "kind": "primary",
+      "repeat": "1",
+      "trace": "evidence/raw/edge-r1.trace",
+      "terminal": "evidence/raw/edge-r1.terminal",
+      "hook": "",
+      "bytes_trace": "2253",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "edge-r2",
+      "mode": "edge",
+      "kind": "primary",
+      "repeat": "2",
+      "trace": "evidence/raw/edge-r2.trace",
+      "terminal": "evidence/raw/edge-r2.terminal",
+      "hook": "",
+      "bytes_trace": "2253",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "edge-r3",
+      "mode": "edge",
+      "kind": "primary",
+      "repeat": "3",
+      "trace": "evidence/raw/edge-r3.trace",
+      "terminal": "evidence/raw/edge-r3.terminal",
+      "hook": "",
+      "bytes_trace": "2253",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "early-r1",
+      "mode": "early",
+      "kind": "primary",
+      "repeat": "1",
+      "trace": "evidence/raw/early-r1.trace",
+      "terminal": "evidence/raw/early-r1.terminal",
+      "hook": "",
+      "bytes_trace": "2046",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "early-r2",
+      "mode": "early",
+      "kind": "primary",
+      "repeat": "2",
+      "trace": "evidence/raw/early-r2.trace",
+      "terminal": "evidence/raw/early-r2.terminal",
+      "hook": "",
+      "bytes_trace": "2069",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "early-r3",
+      "mode": "early",
+      "kind": "primary",
+      "repeat": "3",
+      "trace": "evidence/raw/early-r3.trace",
+      "terminal": "evidence/raw/early-r3.terminal",
+      "hook": "",
+      "bytes_trace": "2069",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "cross-normal",
+      "mode": "normal",
+      "kind": "cross",
+      "repeat": "1",
+      "trace": "evidence/raw/cross-normal.trace",
+      "terminal": "evidence/raw/cross-normal.terminal",
+      "hook": "evidence/raw/cross-normal.hook.txt",
+      "bytes_trace": "2764",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "cross-edge",
+      "mode": "edge",
+      "kind": "cross",
+      "repeat": "1",
+      "trace": "evidence/raw/cross-edge.trace",
+      "terminal": "evidence/raw/cross-edge.terminal",
+      "hook": "evidence/raw/cross-edge.hook.txt",
+      "bytes_trace": "3069",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    },
+    {
+      "run_id": "cross-early",
+      "mode": "early",
+      "kind": "cross",
+      "repeat": "1",
+      "trace": "evidence/raw/cross-early.trace",
+      "terminal": "evidence/raw/cross-early.terminal",
+      "hook": "evidence/raw/cross-early.hook.txt",
+      "bytes_trace": "2846",
+      "elf_sha256": "b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09",
+      "started_utc": "2026-12-08T19:57:27Z"
+    }
+  ],
+  "inventory": {
+    "evidence/checks.txt": {
+      "bytes": 20880
+    },
+    "evidence/elf.sha256": {
+      "bytes": 101
+    },
+    "evidence/raw/cross-early.hook.txt": {
+      "bytes": 520
+    },
+    "evidence/raw/cross-early.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/cross-early.trace": {
+      "bytes": 2846
+    },
+    "evidence/raw/cross-early.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/cross-edge.hook.txt": {
+      "bytes": 520
+    },
+    "evidence/raw/cross-edge.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/cross-edge.trace": {
+      "bytes": 3069
+    },
+    "evidence/raw/cross-edge.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/cross-normal.hook.txt": {
+      "bytes": 520
+    },
+    "evidence/raw/cross-normal.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/cross-normal.trace": {
+      "bytes": 2764
+    },
+    "evidence/raw/cross-normal.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/early-r1.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/early-r1.trace": {
+      "bytes": 2046
+    },
+    "evidence/raw/early-r1.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/early-r2.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/early-r2.trace": {
+      "bytes": 2069
+    },
+    "evidence/raw/early-r2.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/early-r3.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/early-r3.trace": {
+      "bytes": 2069
+    },
+    "evidence/raw/early-r3.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/edge-r1.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/edge-r1.trace": {
+      "bytes": 2253
+    },
+    "evidence/raw/edge-r1.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/edge-r2.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/edge-r2.trace": {
+      "bytes": 2253
+    },
+    "evidence/raw/edge-r2.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/edge-r3.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/edge-r3.trace": {
+      "bytes": 2253
+    },
+    "evidence/raw/edge-r3.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/manifest.tsv": {
+      "bytes": 2311
+    },
+    "evidence/raw/normal-r1.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/normal-r1.trace": {
+      "bytes": 1952
+    },
+    "evidence/raw/normal-r1.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/normal-r2.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/normal-r2.trace": {
+      "bytes": 1952
+    },
+    "evidence/raw/normal-r2.tracererr": {
+      "bytes": 0
+    },
+    "evidence/raw/normal-r3.terminal": {
+      "bytes": 12
+    },
+    "evidence/raw/normal-r3.trace": {
+      "bytes": 1952
+    },
+    "evidence/raw/normal-r3.tracererr": {
+      "bytes": 0
+    },
+    "evidence/summary.json": {
+      "bytes": 36059
+    }
+  }
+}

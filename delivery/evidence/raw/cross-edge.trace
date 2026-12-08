@@ -1,0 +1,51 @@
+# wiretracer evidence v1 (ptrace wire+emit capture)
+# target: /workspace/.task-inputs/lab-04.elf
+# argv: /workspace/.task-inputs/lab-04.elf edge
+# bp_addr: 0x401610 bp_pristine_byte: 0x66
+# tracer_pid: 1029
+EV 0 0.000601 1030 TRACER_START target=/workspace/.task-inputs/lab-04.elf
+EV 1 0.002486 1030 BP op=install addr=0x401610 orig=0x66
+EV 2 0.003124 1030 READ_IN fd=3 buf=0x7fff248f6058 len=832
+EV 3 0.003346 1030 READ_OUT fd=3 ret=832
+EV 4 0.004372 1030 READ_IN fd=3 buf=0x7fff248f6bd8 len=832
+EV 5 0.004513 1030 READ_OUT fd=3 ret=832
+EV 6 0.012846 1030 WRITE fd=3 len=47 hex=484f4f4b5f5354415254207069643d31
+EV 7 0.013347 1030 PIPE nr=293 rfd=4 wfd=5 ret=0
+EV 8 0.013497 1030 PIPE nr=293 rfd=6 wfd=7 ret=0
+EV 9 0.013802 1030 FORK child=1031
+EV 10 0.013918 1031 BP op=inherited addr=0x401610 orig=0x66
+EV 11 0.014134 1030 WRITE fd=3 len=41 hex=484f4f4b5f464f524b20706172656e74
+EV 12 0.014466 1031 WRITE fd=3 len=41 hex=484f4f4b5f464f524b206368696c645f
+EV 13 0.014711 1030 EMIT station=1 phase=0 id=1 epoch=0 action=1 sample=712
+EV 14 0.014876 1030 WRITE fd=5 len=4 word=712 hex=c8020000
+EV 15 0.015034 1030 WRITE fd=3 len=45 hex=484f4f4b5f5749524520575249544520
+EV 16 0.015113 1031 READ_IN fd=4 buf=0x7fff248f786c len=4
+EV 17 0.015234 1031 READ_OUT fd=4 ret=4 word=712 hex=c8020000
+EV 18 0.015343 1030 READ_IN fd=6 buf=0x7fff248f7864 len=4
+EV 19 0.015497 1031 WRITE fd=3 len=44 hex=484f4f4b5f5749524520524541442070
+EV 20 0.015722 1031 EMIT station=2 phase=0 id=1 epoch=0 action=1 sample=561
+EV 21 0.015888 1031 EMIT station=2 phase=1 id=1 epoch=0 action=2 sample=712
+EV 22 0.016040 1031 WRITE fd=7 len=4 word=561 hex=31020000
+EV 23 0.016209 1030 READ_OUT fd=6 ret=4 word=561 hex=31020000
+EV 24 0.016381 1030 WRITE fd=3 len=44 hex=484f4f4b5f5749524520524541442070
+EV 25 0.016518 1031 WRITE fd=3 len=45 hex=484f4f4b5f5749524520575249544520
+EV 26 0.016707 1030 EMIT station=1 phase=1 id=1 epoch=0 action=2 sample=561
+EV 27 0.016871 1031 EMIT station=2 phase=2 id=2 epoch=0 action=1 sample=561
+EV 28 0.016975 1030 EMIT station=1 phase=2 id=2 epoch=0 action=1 sample=712
+EV 29 0.017131 1031 EMIT station=2 phase=3 id=0 epoch=1 action=4 sample=0
+EV 30 0.017228 1030 EMIT station=1 phase=3 id=0 epoch=1 action=4 sample=0
+EV 31 0.017365 1031 EMIT station=2 phase=5 id=0 epoch=1 action=9 sample=0
+EV 32 0.017455 1030 EMIT station=1 phase=5 id=0 epoch=1 action=9 sample=0
+EV 33 0.017560 1031 READ_IN fd=4 buf=0x7fff248f786c len=4
+EV 34 0.017643 1030 WRITE fd=5 len=4 word=0 hex=00000000
+EV 35 0.017762 1031 READ_OUT fd=4 ret=4 word=0 hex=00000000
+EV 36 0.017888 1030 WRITE fd=3 len=43 hex=484f4f4b5f5749524520575249544520
+EV 37 0.017987 1031 WRITE fd=3 len=42 hex=484f4f4b5f5749524520524541442070
+EV 38 0.018262 1030 WAIT_IN waited=1031 options=0
+EV 39 0.018459 1031 EXIT_GROUP code=0
+EV 40 0.018696 1031 PROC_EXIT code=0
+EV 41 0.018797 1030 WAIT_OUT waited=1031 status=0x00000000
+EV 42 0.019130 1030 WRITE fd=1 len=12 hex=747269616c20656e6465640a
+EV 43 0.019443 1030 EXIT_GROUP code=0
+EV 44 0.020159 1030 PROC_EXIT code=0
+EV 45 0.020285 0 TRACER_DONE events=45 root_pid=1030

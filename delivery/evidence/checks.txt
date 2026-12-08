@@ -1,0 +1,245 @@
+lab-04 evidence checks  generated=2026-12-08T20:01:56Z
+elf sha256=b76a6e077e75a7f62cdf94daf43a5646d7dfaa6ae59de6678a24829a36822a09
+
+=== early-r1 (root pid=999, child pid=1000, A=663, B=810) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 663, "root_write_W": 663, "child_read_W": 663, "emit_st2_CONFIRM": 663}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 810, "child_write_A": 810, "root_read_A": 810, "emit_st1_CONFIRM": 810}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=663(A=663); st2_pre=None(B=810)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 999 emit stations=[1]; child pid 1000 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[1000]; proc_exits={1000: 7, 999: 0}; exit_groups={1000: 7, 999: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=7; wait_status=0x700
+route ledger: {"1": {"pid": 999, "status": "RESET_COMPLETE", "primary_sample": 663, "pre_reset_sample": 663, "reset_count": 1, "resets": [{"seq": 20, "t": 0.00664, "epoch": 1}], "end_count": 1, "end_epochs": [1]}, "2": {"pid": 1000, "status": "MISSING_COMPLETION", "primary_sample": 810, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 0, "end_epochs": []}}
+missing_routes: ['2']
+
+=== early-r2 (root pid=1006, child pid=1007, A=136, B=556) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 136, "root_write_W": 136, "child_read_W": 136, "emit_st2_CONFIRM": 136}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 556, "child_write_A": 556, "root_read_A": 556, "emit_st1_CONFIRM": 556}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=136(A=136); st2_pre=None(B=556)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 1006 emit stations=[1]; child pid 1007 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[1007]; proc_exits={1007: 7, 1006: 0}; exit_groups={1007: 7, 1006: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=7; wait_status=0x700
+route ledger: {"1": {"pid": 1006, "status": "RESET_COMPLETE", "primary_sample": 136, "pre_reset_sample": 136, "reset_count": 1, "resets": [{"seq": 20, "t": 0.007436, "epoch": 1}], "end_count": 1, "end_epochs": [1]}, "2": {"pid": 1007, "status": "MISSING_COMPLETION", "primary_sample": 556, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 0, "end_epochs": []}}
+missing_routes: ['2']
+
+=== early-r3 (root pid=1013, child pid=1014, A=711, B=549) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 711, "root_write_W": 711, "child_read_W": 711, "emit_st2_CONFIRM": 711}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 549, "child_write_A": 549, "root_read_A": 549, "emit_st1_CONFIRM": 549}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=711(A=711); st2_pre=None(B=549)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 1013 emit stations=[1]; child pid 1014 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[1014]; proc_exits={1014: 7, 1013: 0}; exit_groups={1014: 7, 1013: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=7; wait_status=0x700
+route ledger: {"1": {"pid": 1013, "status": "RESET_COMPLETE", "primary_sample": 711, "pre_reset_sample": 711, "reset_count": 1, "resets": [{"seq": 20, "t": 0.00731, "epoch": 1}], "end_count": 1, "end_epochs": [1]}, "2": {"pid": 1014, "status": "MISSING_COMPLETION", "primary_sample": 549, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 0, "end_epochs": []}}
+missing_routes: ['2']
+
+=== edge-r1 (root pid=977, child pid=978, A=794, B=995) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 794, "root_write_W": 794, "child_read_W": 794, "emit_st2_CONFIRM": 794}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 995, "child_write_A": 995, "root_read_A": 995, "emit_st1_CONFIRM": 995}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=794(A=794); st2_pre=995(B=995)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 977 emit stations=[1]; child pid 978 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[978]; proc_exits={978: 0, 977: 0}; exit_groups={978: 0, 977: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
+route ledger: {"1": {"pid": 977, "status": "RESET_COMPLETE", "primary_sample": 794, "pre_reset_sample": 794, "reset_count": 1, "resets": [{"seq": 21, "t": 0.007236, "epoch": 1}], "end_count": 1, "end_epochs": [1]}, "2": {"pid": 978, "status": "RESET_COMPLETE", "primary_sample": 995, "pre_reset_sample": 995, "reset_count": 1, "resets": [{"seq": 20, "t": 0.007068, "epoch": 1}], "end_count": 1, "end_epochs": [1]}}
+missing_routes: []
+
+=== edge-r2 (root pid=984, child pid=985, A=976, B=366) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 976, "root_write_W": 976, "child_read_W": 976, "emit_st2_CONFIRM": 976}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 366, "child_write_A": 366, "root_read_A": 366, "emit_st1_CONFIRM": 366}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=976(A=976); st2_pre=366(B=366)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 984 emit stations=[1]; child pid 985 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[985]; proc_exits={985: 0, 984: 0}; exit_groups={985: 0, 984: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
+route ledger: {"1": {"pid": 984, "status": "RESET_COMPLETE", "primary_sample": 976, "pre_reset_sample": 976, "reset_count": 1, "resets": [{"seq": 21, "t": 0.006169, "epoch": 1}], "end_count": 1, "end_epochs": [1]}, "2": {"pid": 985, "status": "RESET_COMPLETE", "primary_sample": 366, "pre_reset_sample": 366, "reset_count": 1, "resets": [{"seq": 20, "t": 0.006058, "epoch": 1}], "end_count": 1, "end_epochs": [1]}}
+missing_routes: []
+
+=== edge-r3 (root pid=991, child pid=992, A=226, B=384) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 226, "root_write_W": 226, "child_read_W": 226, "emit_st2_CONFIRM": 226}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 384, "child_write_A": 384, "root_read_A": 384, "emit_st1_CONFIRM": 384}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=226(A=226); st2_pre=384(B=384)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 991 emit stations=[1]; child pid 992 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[992]; proc_exits={992: 0, 991: 0}; exit_groups={992: 0, 991: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
+route ledger: {"1": {"pid": 991, "status": "RESET_COMPLETE", "primary_sample": 226, "pre_reset_sample": 226, "reset_count": 1, "resets": [{"seq": 21, "t": 0.009144, "epoch": 1}], "end_count": 1, "end_epochs": [1]}, "2": {"pid": 992, "status": "RESET_COMPLETE", "primary_sample": 384, "pre_reset_sample": 384, "reset_count": 1, "resets": [{"seq": 20, "t": 0.008955, "epoch": 1}], "end_count": 1, "end_epochs": [1]}}
+missing_routes: []
+
+=== normal-r1 (root pid=955, child pid=956, A=847, B=768) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 847, "root_write_W": 847, "child_read_W": 847, "emit_st2_CONFIRM": 847}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 768, "child_write_A": 768, "root_read_A": 768, "emit_st1_CONFIRM": 768}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=None(A=847); st2_pre=None(B=768)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 955 emit stations=[1]; child pid 956 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[956]; proc_exits={956: 0, 955: 0}; exit_groups={956: 0, 955: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
+route ledger: {"1": {"pid": 955, "status": "END_ONLY_NO_RESET", "primary_sample": 847, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 1, "end_epochs": [0]}, "2": {"pid": 956, "status": "END_ONLY_NO_RESET", "primary_sample": 768, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 1, "end_epochs": [0]}}
+missing_routes: []
+
+=== normal-r2 (root pid=962, child pid=963, A=990, B=460) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 990, "root_write_W": 990, "child_read_W": 990, "emit_st2_CONFIRM": 990}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 460, "child_write_A": 460, "root_read_A": 460, "emit_st1_CONFIRM": 460}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=None(A=990); st2_pre=None(B=460)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 962 emit stations=[1]; child pid 963 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[963]; proc_exits={963: 0, 962: 0}; exit_groups={963: 0, 962: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
+route ledger: {"1": {"pid": 962, "status": "END_ONLY_NO_RESET", "primary_sample": 990, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 1, "end_epochs": [0]}, "2": {"pid": 963, "status": "END_ONLY_NO_RESET", "primary_sample": 460, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 1, "end_epochs": [0]}}
+missing_routes: []
+
+=== normal-r3 (root pid=969, child pid=970, A=688, B=163) ===
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 688, "root_write_W": 688, "child_read_W": 688, "emit_st2_CONFIRM": 688}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 163, "child_write_A": 163, "root_read_A": 163, "emit_st1_CONFIRM": 163}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=None(A=688); st2_pre=None(B=163)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 969 emit stations=[1]; child pid 970 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[970]; proc_exits={970: 0, 969: 0}; exit_groups={970: 0, 969: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [4] (expect 4), child reads fd [3] (expect 3); A: child writes fd [6] (expect 6), root reads fd [5] (expect 5)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
+route ledger: {"1": {"pid": 969, "status": "END_ONLY_NO_RESET", "primary_sample": 688, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 1, "end_epochs": [0]}, "2": {"pid": 970, "status": "END_ONLY_NO_RESET", "primary_sample": 163, "pre_reset_sample": null, "reset_count": 0, "resets": [], "end_count": 1, "end_epochs": [0]}}
+missing_routes: []
+
+=== cross-instrument cross-early: hook-match ok=True; ptrace full-chain checks all_ok=True ===
+  trace tuples: [(1039, 'R', 114), (1039, 'W', 0), (1039, 'W', 781), (1040, 'R', 0), (1040, 'R', 781), (1040, 'W', 114)]
+  hook  tuples: [(1039, 'R', 114), (1039, 'W', 0), (1039, 'W', 781), (1040, 'R', 0), (1040, 'R', 781), (1040, 'W', 114)]
+  hook forks: [(1038, 1039), (1038, 1039), (1039, 1040), (1039, 1040)]
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 781, "root_write_W": 781, "child_read_W": 781, "emit_st2_CONFIRM": 781}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 114, "child_write_A": 114, "root_read_A": 114, "emit_st1_CONFIRM": 114}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=781(A=781); st2_pre=None(B=114)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 1039 emit stations=[1]; child pid 1040 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[1040]; proc_exits={1040: 7, 1039: 0}; exit_groups={1040: 7, 1039: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [5] (expect 5), child reads fd [4] (expect 4); A: child writes fd [7] (expect 7), root reads fd [6] (expect 6)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=7; wait_status=0x700
+
+=== cross-instrument cross-edge: hook-match ok=True; ptrace full-chain checks all_ok=True ===
+  trace tuples: [(1030, 'R', 561), (1030, 'W', 0), (1030, 'W', 712), (1031, 'R', 0), (1031, 'R', 712), (1031, 'W', 561)]
+  hook  tuples: [(1030, 'R', 561), (1030, 'W', 0), (1030, 'W', 712), (1031, 'R', 0), (1031, 'R', 712), (1031, 'W', 561)]
+  hook forks: [(1029, 1030), (1029, 1030), (1030, 1031), (1030, 1031)]
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 712, "root_write_W": 712, "child_read_W": 712, "emit_st2_CONFIRM": 712}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 561, "child_write_A": 561, "root_read_A": 561, "emit_st1_CONFIRM": 561}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=712(A=712); st2_pre=561(B=561)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 1030 emit stations=[1]; child pid 1031 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[1031]; proc_exits={1031: 0, 1030: 0}; exit_groups={1031: 0, 1030: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [5] (expect 5), child reads fd [4] (expect 4); A: child writes fd [7] (expect 7), root reads fd [6] (expect 6)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
+
+=== cross-instrument cross-normal: hook-match ok=True; ptrace full-chain checks all_ok=True ===
+  trace tuples: [(1021, 'R', 253), (1021, 'W', 0), (1021, 'W', 449), (1022, 'R', 0), (1022, 'R', 449), (1022, 'W', 253)]
+  hook  tuples: [(1021, 'R', 253), (1021, 'W', 0), (1021, 'W', 449), (1022, 'R', 0), (1022, 'R', 449), (1022, 'W', 253)]
+  hook forks: [(1020, 1021), (1020, 1021), (1021, 1022), (1021, 1022)]
+  [PASS] C1-A 带1样品 A 四点一致 (st1 READ == 父写W == 子读W == st2 CONFIRM)
+         {"emit_st1_READ": 449, "root_write_W": 449, "child_read_W": 449, "emit_st2_CONFIRM": 449}
+  [PASS] C2-B 带2样品 B 四点一致 (st2 READ == 子写A == 父读A == st1 CONFIRM)
+         {"emit_st2_READ": 253, "child_write_A": 253, "root_read_A": 253, "emit_st1_CONFIRM": 253}
+  [PASS] C3-pre 回零前末次 READ(phase=2) 与首件样品同值（该档若有）
+         st1_pre=None(A=449); st2_pre=None(B=253)
+  [PASS] C4-zero 末帧 0 握手两端一致 (父写0 == 子读0)
+         {"root_final_write": 0, "child_final_read": 0}
+  [PASS] C5-role 进程↔带别一致：父进程只记 station=1，子进程只记 station=2，且每站仅一个 PID
+         root pid 1021 emit stations=[1]; child pid 1022 emit stations=[2]
+  [PASS] C6-tree 进程树：恰一次 fork，子 PID 与 FORK/退出记录对应
+         forks=[1022]; proc_exits={1022: 0, 1021: 0}; exit_groups={1022: 0, 1021: 0}
+  [PASS] Cfd 管道 fd 方向与 pipe() 登记一致
+         W: root writes fd [5] (expect 5), child reads fd [4] (expect 4); A: child writes fd [7] (expect 7), root reads fd [6] (expect 6)
+  [PASS] C7-exit 退出/等待状态可解析
+         root_exit=0; child_exit=0; wait_status=0x0
